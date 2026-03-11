@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+<meta charset="UTF-8">
+<title>Test de piel - Glow Natural</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f4fff8;
+padding:20px;
+}
+
+h1{
+color:#4caf7a;
+}
+
+.question{
+margin-bottom:20px;
+}
+
+button{
+background:#7ed4a6;
+border:none;
+padding:12px;
+border-radius:8px;
+color:white;
+font-size:16px;
+cursor:pointer;
+}
+
+#resultado{
+margin-top:30px;
+font-size:20px;
+font-weight:bold;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Test de tipo de piel</h1>
+
+<p>Responde estas 10 preguntas para saber qué producto es mejor para ti.</p>
+
+<form id="test">
+
+<div class="question">
+<p>1. ¿Cómo se siente tu piel después de lavarla?</p>
+<input type="radio" name="p1" value="seca"> Tirante<br>
+<input type="radio" name="p1" value="grasa"> Brillante<br>
+<input type="radio" name="p1" value="mixta"> Normal
+</div>
+
+<div class="question">
+<p>2. ¿Con qué frecuencia tienes brillo en la cara?</p>
+<input type="radio" name="p2" value="seca"> Nunca<br>
+<input type="radio" name="p2" value="grasa"> Siempre<br>
+<input type="radio" name="p2" value="mixta"> A veces
+</div>
+
+<div class="question">
+<p>3. ¿Tu piel se descama?</p>
+<input type="radio" name="p3" value="seca"> Sí<br>
+<input type="radio" name="p3" value="grasa"> No<br>
+<input type="radio" name="p3" value="mixta"> A veces
+</div>
+
+<div class="question">
+<p>4. ¿Tienes poros visibles?</p>
+<input type="radio" name="p4" value="grasa"> Sí<br>
+<input type="radio" name="p4" value="seca"> No<br>
+<input type="radio" name="p4" value="mixta"> Solo en la nariz
+</div>
+
+<div class="question">
+<p>5. ¿Tienes acné?</p>
+<input type="radio" name="p5" value="grasa"> Frecuente<br>
+<input type="radio" name="p5" value="seca"> No<br>
+<input type="radio" name="p5" value="mixta"> A veces
+</div>
+
+<div class="question">
+<p>6. ¿Cómo reacciona tu piel al clima?</p>
+<input type="radio" name="p6" value="seca"> Se reseca<br>
+<input type="radio" name="p6" value="grasa"> Se vuelve más grasa<br>
+<input type="radio" name="p6" value="mixta"> Normal
+</div>
+
+<div class="question">
+<p>7. ¿Usas crema hidratante?</p>
+<input type="radio" name="p7" value="seca"> Siempre<br>
+<input type="radio" name="p7" value="grasa"> No mucho<br>
+<input type="radio" name="p7" value="mixta"> A veces
+</div>
+
+<div class="question">
+<p>8. ¿Tu piel es sensible?</p>
+<input type="radio" name="p8" value="seca"> Sí<br>
+<input type="radio" name="p8" value="grasa"> No<br>
+<input type="radio" name="p8" value="mixta"> Un poco
+</div>
+
+<div class="question">
+<p>9. ¿Cómo se ve tu piel durante el día?</p>
+<input type="radio" name="p9" value="grasa"> Brillante<br>
+<input type="radio" name="p9" value="seca"> Opaca<br>
+<input type="radio" name="p9" value="mixta"> Normal
+</div>
+
+<div class="question">
+<p>10. ¿Qué problema tienes más?</p>
+<input type="radio" name="p10" value="grasa"> Acné<br>
+<input type="radio" name="p10" value="seca"> Resequedad<br>
+<input type="radio" name="p10" value="mixta"> Ambos
+</div>
+
+</form>
+
+<button onclick="resultado()">Ver resultado</button>
+
+<p id="resultado"></p>
+
+<script>
+
+function resultado(){
+
+let respuestas=document.querySelectorAll("input[type=radio]:checked")
+
+let seca=0
+let grasa=0
+let mixta=0
+
+respuestas.forEach(r=>{
+
+if(r.value=="seca") seca++
+if(r.value=="grasa") grasa++
+if(r.value=="mixta") mixta++
+
+})
+
+let texto=""
+
+if(seca>grasa && seca>mixta){
+
+texto="Tu piel es SECA. Te recomendamos Manteca de Cacao o Crema de Áloe Vera."
+
+}
+
+else if(grasa>seca && grasa>mixta){
+
+texto="Tu piel es GRASA. Te recomendamos Jabón de Carbón Activado."
+
+}
+
+else{
+
+texto="Tu piel es MIXTA. Te recomendamos Aceite de Lavanda."
+
+}
+
+document.getElementById("resultado").innerText=texto
+
+}
+
+</script>
+
+<br><br>
+
+<a href="index.html">Volver a la página principal</a>
+
+</body>
+</html>
